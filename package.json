@@ -1,6 +1,6 @@
 {
   "name": "claude-talk-to-figma-mcp",
-  "description": "Claude Desktop Talk to Figma MCP",
+  "description": "Talk to Figma from Codex, Claude Desktop and other MCP clients",
   "version": "1.0.0",
   "module": "dist/talk_to_figma_mcp/server.js",
   "main": "dist/talk_to_figma_mcp/server.js",
@@ -32,6 +32,7 @@
     "build:dxt": "npm run sync-version && npm run build && npm run pack",
     "pub:release": "bun run build && npm publish",
     "configure-claude": "node scripts/configure-claude.js",
+    "configure-codex": "bun scripts/configure-codex.js",
     "test": "jest",
     "test:watch": "jest --watch",
     "test:coverage": "jest --coverage",
@@ -55,6 +56,7 @@
   },
   "keywords": [
     "claude",
+    "codex",
     "figma",
     "mcp",
     "plugin",

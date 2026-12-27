@@ -9,6 +9,7 @@ This guide covers all installation and configuration methods for different Agent
 - [Node.js](https://nodejs.org/en/download)
 - [Figma Desktop](https://www.figma.com/downloads/)
 - Agentic Tool:
+  - [OpenAI Codex](#openai-codex)
   - [Claude Desktop](https://claude.ai/download)
   - [Claude Code](https://docs.anthropic.com/en/docs/claude-code)
   - [Cursor](https://cursor.com/downloads)
@@ -16,6 +17,40 @@ This guide covers all installation and configuration methods for different Agent
   - [VS Code](https://code.visualstudio.com/) + [GitHub Copilot](https://github.com/features/copilot)
   - [Cline](https://marketplace.visualstudio.com/items?itemName=saoudrizwan.claude-dev)
   - [Roo Code](https://marketplace.visualstudio.com/items?itemName=RooVeterinaryInc.roo-cline)
+
+---
+
+## OpenAI Codex
+
+Use [Bun](https://bun.sh/) to run this fork directly from source. You can register the server with the [Codex CLI](https://developers.openai.com/codex/mcp/) or edit your Codex settings by hand. Skip the `npx` installation below.
+
+```bash
+git clone https://github.com/ssharpnesss/claude-talk-to-figma-mcp.git
+cd claude-talk-to-figma-mcp
+bun install --frozen-lockfile
+bun run configure-codex
+```
+
+The last command registers `talk_to_figma` in your user settings with absolute paths so Codex can launch it from any project. It leaves existing servers alone. Run `codex mcp get talk_to_figma` to check the entry.
+
+If you prefer manual setup, skip `bun run configure-codex` and add this entry to `~/.codex/config.toml`. Replace the example path with the absolute path to your copy. On Windows, you can use forward slashes, as in `C:/projects/claude-talk-to-figma-mcp/src/talk_to_figma_mcp/server.ts`.
+
+```toml
+[mcp_servers.talk_to_figma]
+command = "bun"
+args = ["/path/to/claude-talk-to-figma-mcp/src/talk_to_figma_mcp/server.ts"]
+```
+
+### Connect a Figma file
+
+1. Run `bun src/socket.ts` from the repository root and leave the terminal open. Check [the relay status](http://localhost:3055/status).
+2. In Figma Desktop, go to **Plugins → Development → Import plugin from manifest** and select `src/claude_mcp_plugin/manifest.json`. You only need to import it once.
+3. Open **Claude Talk to Figma Plugin** in your file and copy the channel ID.
+4. Start a new Codex session. In the CLI, use `/mcp` to check that `talk_to_figma` is available. Replace `abc12345` in this prompt with the channel ID.
+
+> Use talk_to_figma to join channel abc12345. Call get_document_info and tell me the current page name.
+
+For later sessions, start the relay if needed, reopen the plugin and give Codex the current channel ID.
 
 ---
 

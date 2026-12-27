@@ -6,6 +6,7 @@ Enable your AI agents to read, analyze, and modify Figma designs.
 
 Works with your favorite agentic tools:
 
+- [OpenAI Codex](INSTALLATION.md#openai-codex)
 - [Claude Desktop](https://claude.ai/)
 - [Claude Code](https://docs.anthropic.com/en/docs/claude-code)
 - [Cursor](https://cursor.com/)
@@ -51,6 +52,8 @@ Generate production-ready code directly from designs:
 
 ## ⚡️ Quick installation
 
+For Codex, follow the [setup for this fork](INSTALLATION.md#openai-codex). The `npx` command below installs the upstream project.
+
 **Setup:** 5 minutes | **First automation:** 2 minutes
 
 ### Requirements
@@ -58,6 +61,7 @@ Generate production-ready code directly from designs:
 - [Node.js](https://nodejs.org/en/download) installed
 - [Figma Desktop](https://www.figma.com/downloads/)
 - AI client:
+  - [OpenAI Codex](https://developers.openai.com/codex/)
   - [Claude Desktop](https://claude.ai/download)
   - [Claude Code](https://docs.anthropic.com/en/docs/claude-code)
   - [Cursor](https://cursor.com/downloads)

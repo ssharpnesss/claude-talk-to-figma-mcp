@@ -46,6 +46,8 @@ async function main() {
 
     // Start the MCP server with stdio transport
     const transport = new StdioServerTransport();
+    // WebSocket retries would keep the server alive after the MCP client disconnects.
+    process.stdin.once("end", () => process.exit(0));
     await server.connect(transport);
     logger.info('FigmaMCP server running on stdio');
   } catch (error) {
